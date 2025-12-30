@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Téléphone magasin</title>
+  <script src="https://sdk.twilio.com/js/client/v1.13/twilio.min.js"></script>
+</head>
+<body>
+
+<h2>📞 Appels entrants</h2>
+
+<p id="status">En attente d’appel…</p>
+
+<button onclick="decrocher()">📞 Décrocher</button>
+<button onclick="raccrocher()">❌ Raccrocher</button>
+
+<script>
+let device;
+let appel;
+
+fetch("URL_DU_TOKEN_TWILIO")
+  .then(response => response.text())
+  .then(token => {
+    device = new Twilio.Device(token);
+
+    device.on("incoming", function(conn) {
+      appel = conn;
+      document.getElementById("status").innerText = "📞 Appel entrant !";
+      alert("📞 Appel entrant !");
+    });
+  });
+
+function decrocher() {
+  if (appel) appel.accept();
+}
+
+function raccrocher() {
+  if (appel) appel.disconnect();
+}
+</script>
+
+</body>
+</html>
